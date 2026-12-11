@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakistan Prayer Times & Calendar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">☾ Pakistan <span>Prayer & Calendar</span></div>
+  <nav>
+    <button class="active" data-page="home">Home</button>
+    <button data-page="prayer">Prayer Times</button>
+    <button data-page="calendar">Calendar</button>
+    <button data-page="about">About</button>
+  </nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>Prayer times for Pakistan</h1>
+    <p>Daily salah timings and Islamic, Hijri and Gregorian calendar dates.</p>
+  </div>
+
+  <div class="controls">
+    <label for="cityHome">Select city:</label>
+    <select id="cityHome"></select>
+    <span class="pill" id="liveDate">Loading date…</span>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">Today in selected city</div>
+      <h2 id="cityTitle">Pakistan</h2>
+      <div class="big" id="gregDate">—</div>
+      <div id="hijriDate">—</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Next prayer</div>
+      <h2 id="nextPrayer">—</h2>
+      <div class="big" id="nextTime">—</div>
+      <div class="note" id="nextCountdown">
+        Timings are refreshed automatically.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Prayer time source</div>
+      <h2>AlAdhan API</h2>
+      <p class="note">
+        Timings are calculated using the Karachi calculation method.
+        Local mosque timetables may differ slightly.
+      </p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Today's prayer schedule</h2>
+    <div id="homePrayerTable">Loading prayer times…</div>
+  </div>
+</section>
+
+<section id="prayer" class="page">
+  <div class="hero">
+    <h1>Prayer Times</h1>
+    <p>Choose a Pakistani city to view its daily salah schedule.</p>
+  </div>
+
+  <div class="controls">
+    <label for="cityPrayer">City:</label>
+    <select id="cityPrayer"></select>
+
+    <label for="prayerDate">Date:</label>
+    <input type="date" id="prayerDate">
+
+    <button class="primary" id="todayBtn">Today</button>
+  </div>
+
+  <div class="card">
+    <h2 id="prayerHeading">Prayer timetable</h2>
+    <div id="prayerTable">Loading…</div>
+    <p class="note">
+      Prayer times are fetched online and refresh automatically
+      when the date changes.
+    </p>
+  </div>
+</section>
+
+<section id="calendar" class="page">
+  <div class="hero">
+    <h1>Calendar</h1>
+    <p>Switch between Gregorian and Hijri date views.</p>
+  </div>
+
+  <div class="controls">
+    <label for="calendarType">Calendar type:</label>
+    <select id="calendarType">
+      <option value="gregorian">Gregorian (Christian)</option>
+      <option value="hijri">Hijri / Islamic</option>
+    </select>
+
+    <label for="calendarMonth">Month:</label>
+    <input type="month" id="calendarMonth">
+  </div>
+
+  <div class="card">
+    <h2 id="calendarHeading">Monthly calendar</h2>
+    <div id="calendarSummary" class="note"></div>
+    <div id="calendarGrid" class="calendar-grid"></div>
+    <p class="note">
+      Hijri dates may vary according to local moon sighting.
+    </p>
+  </div>
+</section>
+
+<section id="about" class="page">
+  <div class="hero">
+    <h1>About this website</h1>
+    <p>A prayer timetable and calendar for cities across Pakistan.</p>
+  </div>
+
+  <div class="card">
+    <h2>Features</h2>
+    <ul>
+      <li>Navigation between website pages.</li>
+      <li>Prayer timings for major Pakistani cities.</li>
+      <li>Gregorian and Hijri date display.</li>
+      <li>Automatic date refresh and next-prayer countdown.</li>
+      <li>Responsive layout for desktop and mobile.</li>
+    </ul>
+
+    <h3>Calculation note</h3>
+    <p class="note">
+      This website uses AlAdhan's public timings API and the
+      Karachi calculation method. Confirm important timings
+      with your local mosque or official religious authority.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+Pakistan Prayer & Calendar · Prayer data provided by AlAdhan
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

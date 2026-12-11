@@ -1,0 +1,262 @@
+:root {
+  --green: #087f5b;
+  --deep: #07543f;
+  --gold: #d7b56d;
+  --bg: #f3f7f4;
+  --ink: #18352c;
+  --muted: #64756e;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+header {
+  background: linear-gradient(120deg, var(--deep), var(--green));
+  color: white;
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  background: transparent;
+  color: white;
+  border: 1px solid #ffffff66;
+  padding: 10px 15px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+nav button.active,
+nav button:hover {
+  background: white;
+  color: var(--deep);
+}
+main {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  background: linear-gradient(120deg, #0b624a, #0b8b65);
+  color: white;
+  padding: 30px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:after {
+  content: "☾";
+  position: absolute;
+  right: 30px;
+  top: 0;
+  font-size: 100px;
+  color: #ffffff22;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.hero p {
+  margin: 0;
+  color: #e1f3eb;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 18px #173b2a0b;
+  border: 1px solid #e4eee8;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.big {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--green);
+  margin: 10px 0;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.controls label {
+  font-weight: 700;
+}
+
+select,
+input {
+  padding: 11px 13px;
+  border: 1px solid #cbd9d1;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font-size: 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #e7eee9;
+}
+
+th {
+  background: #e2f1e9;
+  color: var(--deep);
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.prayer-now {
+  background: #e5f5ec;
+  border-left: 5px solid var(--green);
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.pill {
+  display: inline-block;
+  background: #e4f4eb;
+  color: var(--deep);
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.day {
+  background: white;
+  padding: 12px 5px;
+  text-align: center;
+  border-radius: 8px;
+  min-height: 42px;
+}
+
+.day.head {
+  background: #e2f1e9;
+  font-weight: bold;
+}
+
+.day.today {
+  background: var(--green);
+  color: white;
+  font-weight: bold;
+}
+
+button.primary {
+  background: var(--green);
+  color: white;
+  border: 0;
+  padding: 11px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+button.primary:hover {
+  background: var(--deep);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px;
+  }
+
+  main {
+    margin: 18px auto;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+  }
+}
